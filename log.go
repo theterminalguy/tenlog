@@ -130,10 +130,10 @@ func (l *LogEntry) log() {
 	l.Line = line
 
 	j, _ := json.Marshal(l)
-	sendToRemote(string(j))
+	logger(string(j))
 }
 
-func sendToRemote(data string) {
+func logger(data string) {
 	err := sentry.Init(sentry.ClientOptions{
 		Dsn:              loggerDsn,
 		TracesSampleRate: 1.0,
