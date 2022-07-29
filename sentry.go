@@ -17,7 +17,7 @@ func NewSentryLogger(dsn string) *sentryConfig {
 	}
 }
 
-func (s *sentryConfig) Store(l string) {
+func (s *sentryConfig) Write(l string) {
 	err := sentry.Init(sentry.ClientOptions{
 		Dsn:              s.dsn,
 		TracesSampleRate: 1.0,

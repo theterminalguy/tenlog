@@ -17,7 +17,7 @@ func NewDevLogger(path string) *localConfig {
 	}
 }
 
-func (dev *localConfig) Store(l string) {
+func (dev *localConfig) Write(l string) {
 	if dev.path == "" {
 		log.Panic("logger filepath cannot be empty")
 	}

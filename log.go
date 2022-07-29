@@ -35,8 +35,8 @@ type Request struct {
 	Status        string `json:"status"`
 }
 
-type StorageManager interface {
-	Store(data string)
+type LogManager interface {
+	Write(data string)
 }
 
 const (
@@ -138,12 +138,12 @@ func (l *LogEntry) log() {
 
 func setLogger(log string) {
 	name := loggerService
-	storage := map[string]StorageManager{
+	logger := map[string]LogManager{
 		"dev":    NewDevLogger(loggerDsn),
 		"sentry": NewSentryLogger(loggerDsn),
 	}
-	if _, ok := storage[name]; !ok {
+	if _, ok := logger[name]; !ok {
 		name = "dev"
 	}
-	storage[name].Store(log)
+	logger[name].Write(log)
 }
