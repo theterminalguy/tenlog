@@ -28,7 +28,7 @@ func (dev *localConfig) Write(l string) {
 	}
 	// Add log time
 	t := time.Now().Format(time.RFC3339)
-	addtm := fmt.Sprintf("%s:%v", t, l)
+	addtm := fmt.Sprintf("[%s]: %v", t, l)
 	_, err = f.Write([]byte(addtm))
 	if err != nil {
 		log.Fatal(err)
