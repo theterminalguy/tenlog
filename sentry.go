@@ -7,15 +7,19 @@ import (
 	"github.com/getsentry/sentry-go"
 )
 
-type sentryConfig struct{}
-
-func NewSentryLogger(dsn string) *sentryConfig {
-	return &sentryConfig{}
+type sentryConfig struct {
+	dsn string
 }
 
-func (*sentryConfig) Store(l string) {
+func NewSentryLogger(dsn string) *sentryConfig {
+	return &sentryConfig{
+		dsn: dsn,
+	}
+}
+
+func (s *sentryConfig) Store(l string) {
 	err := sentry.Init(sentry.ClientOptions{
-		Dsn:              loggerDsn,
+		Dsn:              s.dsn,
 		TracesSampleRate: 1.0,
 	})
 	if err != nil {
