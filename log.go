@@ -5,9 +5,6 @@ import (
 	"fmt"
 	"log"
 	"runtime"
-	"time"
-
-	"github.com/getsentry/sentry-go"
 )
 
 type LogLevel string
@@ -16,6 +13,7 @@ var (
 	defaultAppName = "undefined"
 	defaultEnv     = "dev"
 	loggerDsn      = "undefined"
+	loggerService  = "undefined"
 )
 
 // Entry defines a log entry.
@@ -35,6 +33,10 @@ type LogEntry struct {
 type Request struct {
 	RequestMethod string `json:"request_method"`
 	Status        string `json:"status"`
+}
+
+type LogManager interface {
+	Write(data string)
 }
 
 const (
@@ -100,8 +102,9 @@ func Critical(i ...interface{}) {
 	l.log()
 }
 
-func SetLoggerDsn(url string) {
-	loggerDsn = url
+func SetLogger(service string, dsn string) {
+	loggerService = service
+	loggerDsn = dsn
 }
 
 func SetAppName(appName string) {
@@ -130,17 +133,17 @@ func (l *LogEntry) log() {
 	l.Line = line
 
 	j, _ := json.Marshal(l)
-	logger(string(j))
+	setLogger(string(j))
 }
 
-func logger(data string) {
-	err := sentry.Init(sentry.ClientOptions{
-		Dsn:              loggerDsn,
-		TracesSampleRate: 1.0,
-	})
-	if err != nil {
-		log.Fatalf("sentry.Init: %s", err)
+func setLogger(log string) {
+	name := loggerService
+	logger := map[string]LogManager{
+		"dev":    NewDevLogger(loggerDsn),
+		"sentry": NewSentryLogger(loggerDsn),
 	}
-	defer sentry.Flush(2 * time.Second)
-	sentry.CaptureMessage(data)
+	if _, ok := logger[name]; !ok {
+		name = "dev"
+	}
+	logger[name].Write(log)
 }
