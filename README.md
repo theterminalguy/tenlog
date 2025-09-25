@@ -2,10 +2,10 @@
 ### Installation
 Setup for private repository
 ```
-GOPRIVATE=github.com/10hourlabs/tenlog
+GOPRIVATE=github.com/theterminalugy/tenlog
 ```
 ```
-go get github.com/10hourlabs/tenlog
+go get github.com/theterminalugy/tenlog
 ```
 
 ```go
