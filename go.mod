@@ -1,4 +1,4 @@
-module github.com/10hourlabs/tenlog
+module github.com/theterminalguy/tenlog
 
 go 1.16
 
